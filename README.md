@@ -5,6 +5,8 @@
 [![GenVM checks](https://github.com/mohammadisina1988-jpg/trend-bounds/actions/workflows/checks.yml/badge.svg)](https://github.com/mohammadisina1988-jpg/trend-bounds/actions/workflows/checks.yml)
 [Contract](contracts/trend_bounds.py) · [Direct tests](tests/direct) · [Submission](SUBMISSION.md)
 
+[StudioNet contract](https://explorer-studio.genlayer.com/address/0x1b2f954538D65df420459B9C421e40636223a27c) · [Proof journal](proofs/studionet.json) · [Hosted deployment](https://github.com/mohammadisina1988-jpg/trend-bounds/actions/runs/48729650971)
+
 TrendBounds fits a nondecreasing sequence to daily npm downloads while minimizing the largest correction to any observation. It publishes the lowest and highest optimal fits. A downstream contract can use those bounds to tell whether a threshold crossing is possible or guaranteed under the model. Two adjacent verified windows can be joined onchain. A decline across their shared boundary can change the result for the entire period.
 
 ```mermaid
@@ -29,7 +31,7 @@ Profiles are immutable and keyed by the SHA-256 digest of compact, sorted-key JS
 
 For a nondecreasing fit, a decline `a[i] − a[j]` with `i ≤ j` needs a correction of at least half the decline. The smallest integer radius is `ceil(max_decline / 2)`. At that radius, the pointwise lowest fit is the running maximum of the lower interval endpoints, clamped at zero. The highest fit is the right-to-left running minimum of the upper endpoints. Both sequences are themselves feasible and optimal. The contract computes the bounds and a largest-decline witness in linear time.
 
-The first crossing of the highest fit is the earliest possible crossing. The first crossing of the lowest fit is the latest guaranteed crossing. A `null` value means the corresponding crossing may be absent. Indices start at zero. These bounds describe a specified mathematical fit to historical downloads.
+The first crossing of the highest fit is the earliest possible crossing. The first crossing of the lowest fit is the latest guaranteed crossing. An `earliest_possible` of `null` means every optimal fit stays below the threshold. A `latest_guaranteed` of `null` means at least one optimal fit stays below it. Indices start at zero. These bounds describe a specified mathematical fit to historical downloads.
 
 | Method | Result |
 | --- | --- |
@@ -48,6 +50,13 @@ The `semver` counts for June 1–14, 2024 have a 63,000,893-download peak on Jun
 | 38,260,835 | June 1 | May remain uncrossed |
 | 100,000,000 | Unreachable | Unreachable |
 
+| Finalized transaction | Agree votes |
+| --- | --- |
+| [Deploy](https://explorer-studio.genlayer.com/tx/0xcd69819fe6cf615a02507a70efe440a813c811daa1af81f68d393269f0d3f9f1) | 3 of 5 |
+| [Observe June 1–7](https://explorer-studio.genlayer.com/tx/0xa449873e97b5ac89632c9624931a65e4370532d555c878ec95b141583d419c6e) | 3 of 5 |
+| [Observe June 8–14](https://explorer-studio.genlayer.com/tx/0x148ed2487806ffcccebe9feb8867092a70e2cf434a837e2d07b8e168b539fa70) | 3 of 5 |
+| [Merge the two windows](https://explorer-studio.genlayer.com/tx/0x8b3612415354c1ef22810f6b95480b66a869bb2bf45791a42e38fb4652af35ef) | 3 of 5 |
+
 ## Reproduce
 
 ```sh
@@ -58,3 +67,5 @@ python -m pytest tests/direct -q
 npm ci
 npm run preflight
 ```
+
+Run `npm run verify` to check the deployed code, all four finalized receipts, and the three live threshold queries against the independent replay. [GenVM lint and direct tests](https://github.com/mohammadisina1988-jpg/trend-bounds/actions/runs/48729253462)

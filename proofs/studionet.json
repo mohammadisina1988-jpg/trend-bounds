@@ -1,0 +1,201 @@
+{
+  "network": "studionet",
+  "revision": "ea734b3667ff528024b0c5803ba6b51421f6985b",
+  "source_sha256": "468ba995bf05c37b7f93e918ffa704b3d29f42dfc64d58347e238f3f11539e34",
+  "transactions": [
+    {
+      "label": "deploy",
+      "sender": "0xc12ec1375BeB9546104B6786Df583A2CbF1DE228",
+      "test_fee_deposit_wei": "25000000000002588",
+      "evm_hash": "0xcd69819fe6cf615a02507a70efe440a813c811daa1af81f68d393269f0d3f9f1",
+      "hash": "0xcd69819fe6cf615a02507a70efe440a813c811daa1af81f68d393269f0d3f9f1",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5
+    },
+    {
+      "label": "observe-first-week",
+      "sender": "0x50b45e2D85342bbC4C460d3ea725775483B56f9e",
+      "test_fee_deposit_wei": "150000000000002588",
+      "evm_hash": "0xa449873e97b5ac89632c9624931a65e4370532d555c878ec95b141583d419c6e",
+      "hash": "0xa449873e97b5ac89632c9624931a65e4370532d555c878ec95b141583d419c6e",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5,
+      "record": {
+        "drawdown_witness": [
+          3,
+          6
+        ],
+        "id": "9071f98747a829d551b5f6a8f5f90628dd64fd267e94b4a8b71d6ba25ca38fbf",
+        "lower": [
+          9408355,
+          9408355,
+          54271821,
+          57216112,
+          57216112,
+          57216112,
+          57216112
+        ],
+        "package": "semver",
+        "radius": 5784781,
+        "samples": [
+          15193136,
+          14641123,
+          60056602,
+          63000893,
+          61891268,
+          59645453,
+          51431332
+        ],
+        "start": "2024-06-01",
+        "upper": [
+          20425904,
+          20425904,
+          57216113,
+          57216113,
+          57216113,
+          57216113,
+          57216113
+        ]
+      }
+    },
+    {
+      "label": "observe-second-week",
+      "sender": "0x186FD414Fd0Bb0D32d3a1f2d3a27f25259A79331",
+      "test_fee_deposit_wei": "150000000000002588",
+      "evm_hash": "0x148ed2487806ffcccebe9feb8867092a70e2cf434a837e2d07b8e168b539fa70",
+      "hash": "0x148ed2487806ffcccebe9feb8867092a70e2cf434a837e2d07b8e168b539fa70",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5,
+      "record": {
+        "drawdown_witness": [
+          3,
+          6
+        ],
+        "id": "a69b7cb61e9ce1d1e44d51652ee0196bc8718a098eb24fcf730b091cd5afaeb4",
+        "lower": [
+          9197014,
+          9642424,
+          53985800,
+          57103420,
+          57103420,
+          57103420,
+          57103420
+        ],
+        "package": "semver",
+        "radius": 4323762,
+        "samples": [
+          13520776,
+          13966186,
+          58309562,
+          61427182,
+          60358916,
+          60682482,
+          52779659
+        ],
+        "start": "2024-06-08",
+        "upper": [
+          17844538,
+          18289948,
+          57103421,
+          57103421,
+          57103421,
+          57103421,
+          57103421
+        ]
+      }
+    },
+    {
+      "label": "merge-weeks",
+      "sender": "0x6146941153449C3c6bD26B5c7F6CBAc489ecf529",
+      "test_fee_deposit_wei": "25000000000002588",
+      "evm_hash": "0x8b3612415354c1ef22810f6b95480b66a869bb2bf45791a42e38fb4652af35ef",
+      "hash": "0x8b3612415354c1ef22810f6b95480b66a869bb2bf45791a42e38fb4652af35ef",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5,
+      "record": {
+        "drawdown_witness": [
+          3,
+          7
+        ],
+        "id": "fcf4a9d05262b22571588dc6e691951e31093ac1e2b0c53f14f92399af511772",
+        "lower": [
+          0,
+          0,
+          35316543,
+          38260834,
+          38260834,
+          38260834,
+          38260834,
+          38260834,
+          38260834,
+          38260834,
+          38260834,
+          38260834,
+          38260834,
+          38260834
+        ],
+        "package": "semver",
+        "radius": 24740059,
+        "samples": [
+          15193136,
+          14641123,
+          60056602,
+          63000893,
+          61891268,
+          59645453,
+          51431332,
+          13520776,
+          13966186,
+          58309562,
+          61427182,
+          60358916,
+          60682482,
+          52779659
+        ],
+        "start": "2024-06-01",
+        "upper": [
+          38260835,
+          38260835,
+          38260835,
+          38260835,
+          38260835,
+          38260835,
+          38260835,
+          38260835,
+          38706245,
+          77519718,
+          77519718,
+          77519718,
+          77519718,
+          77519718
+        ]
+      }
+    }
+  ],
+  "contract": "0x1b2f954538D65df420459B9C421e40636223a27c",
+  "readback": [
+    {
+      "threshold": 38260834,
+      "earliest_possible": 0,
+      "latest_guaranteed": 3
+    },
+    {
+      "threshold": 38260835,
+      "earliest_possible": 0,
+      "latest_guaranteed": null
+    },
+    {
+      "threshold": 100000000,
+      "earliest_possible": null,
+      "latest_guaranteed": null
+    }
+  ]
+}
